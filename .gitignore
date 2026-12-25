@@ -1,0 +1,10 @@
+# Outils (recréés par installer.sh)
+.venv/
+node_modules/
+__pycache__/
+# Clés
+.env
+.env.*
+# Fichiers de travail du montage
+edit/
+.hyperframes/

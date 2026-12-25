@@ -1,0 +1,8 @@
+{
+  "name": "montage-video",
+  "private": true,
+  "devDependencies": {
+    "gsap": "^3.15.0",
+    "hyperframes": "0.10.71"
+  }
+}
