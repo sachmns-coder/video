@@ -56,7 +56,7 @@ def command(executable: Path, audio: Path, output: Path, cfg: dict) -> list[str]
     cmd = [str(executable), str(audio.resolve()), '--model', cfg['whisperx_model'],
            '--device', cfg['whisperx_device'], '--compute_type', cfg['whisperx_compute_type'],
            '--batch_size', str(cfg['whisperx_batch_size']), '--output_dir', str(output.resolve()),
-           '--output_format', 'json', '--task', 'transcribe', '--no_align', '--vad_method', 'silero', '--verbose', 'False']
+           '--output_format', 'json', '--task', 'transcribe', '--no_align', '--vad_method', 'pyannote', '--verbose', 'False']
     if cfg['whisperx_language']:
         cmd += ['--language', cfg['whisperx_language']]
     return cmd

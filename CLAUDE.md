@@ -16,17 +16,19 @@ En cas d'écart entre `style.md` et les réglages par défaut d'un skill, `style
 
 ## Démarrage
 Si `.venv/` ou `node_modules/` manque : `./installer.sh` (environ 7 Go).
-Puis `export PATH="$PWD/.venv/bin:$PATH" HYPERFRAMES_NO_TELEMETRY=1`.
+Puis `source env.sh` dans **chaque** commande qui utilise les outils (depuis la racine).
 
 ## Outils
 | Besoin | Outil | Commande / skill |
 |---|---|---|
 | Lire le style d'une vidéo | claude-video | skill `watch`, moteur `--engine local` |
 | Couper blancs et ratés | video-use | skill `video-use` ; scripts dans `.claude/skills/video-use/helpers/` |
-| Sous-titres mot à mot | WhisperX | `whisperx <audio> --language fr --model small --device cpu --compute_type int8 --output_format json` |
+| Sous-titres mot à mot | WhisperX | `whisperx <audio> --language fr --model large-v3-turbo --device cpu --compute_type int8 --output_format json` |
 | Animations | HyperFrames | skill `hyperframes` ; CLI `node node_modules/hyperframes/bin/hyperframes.mjs` |
 | Bruitages | ElevenLabs | skill `sound-effects` (clé ElevenLabs) |
 
+- WhisperX donne le minutage de chaque mot, mais se trompe parfois sur le texte : le relire et le corriger avec la transcription ElevenLabs de `video-use` avant d'incruster les sous-titres. Un mot oublié décale aussi le minutage des mots voisins : dans ce cas, prendre celui d'ElevenLabs. Le modèle `small` est plus rapide, mais moins fiable.
+- Skill `watch` : `local_whisperx.py` utilise le détecteur de voix `pyannote` (inclus) au lieu de `silero` (téléchargement bloqué en session cloud). À refaire si le skill est mis à jour.
 - HyperFrames : copier `node_modules/gsap/dist/gsap.min.js` dans `assets/` du projet, au lieu du CDN jsdelivr (bloqué en session cloud).
 - Ne pas envoyer la note d'usage HyperFrames (`events`, `feedback`).
 - Les sous-titres se posent en dernier. Vérifier des images du rendu avant de le livrer.
